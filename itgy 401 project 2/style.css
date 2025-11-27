@@ -1,0 +1,560 @@
+:root {
+    --primary-blue: #004d99; /* Deep Bank Blue */
+    --secondary-yellow: #ffc926; /* Bright Gold */
+    --accent-green: #1a7f34; /* Logo Green */
+    --light-grey: #f4f4f4;
+    --text-dark: #333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- 1. Header and Navigation --- */
+.navbar-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    height: 80px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+}
+
+/* New styling for the actual logo image */
+.bank-logo-image {
+    height: 40px; 
+    width: 40px;
+    border-radius: 50%; /* Keep it round if desired, otherwise remove */
+    margin-right: 10px;
+    object-fit: cover; /* Ensures the image fits well */
+}
+
+.bank-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent-green);
+    line-height: 1.2;
+}
+
+.nav-links {
+    display: flex;
+}
+
+.nav-item {
+    padding: 30px 20px;
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.3s ease;
+    overflow: hidden; /* Needed for the line transition */
+}
+
+/* Initial styling for the active tab (HOME) */
+/* Background color removed; text color set to green for distinction */
+.nav-item.active-tab {
+    color: var(--accent-green); 
+}
+
+/* Hover Effect: Line Underline Transition (Pure CSS) */
+.nav-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--primary-blue);
+    transform: scaleX(0); /* Start hidden */
+    transition: transform 0.3s ease-out;
+    transform-origin: bottom right;
+}
+
+.nav-item:hover {
+    color: var(--primary-blue); /* Text color change on hover */
+}
+
+.nav-item:hover::before {
+    transform: scaleX(1); /* Expand the line on hover */
+    transform-origin: bottom left;
+}
+
+/* Special style for the active tab line, making it yellow and always visible */
+.nav-item.active-tab::before {
+     background-color: var(--secondary-yellow); 
+     transform: scaleX(1); /* Always visible */
+}
+
+
+/* Contact Button Styling */
+.contact-button a {
+    background-color: var(--secondary-yellow); 
+    color: black;
+    padding: 10px 20px;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-button a:hover {
+    background-color: #e6b723; /* Darker yellow */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 2. Hero Section (Image Slider) --- */
+.hero-slider {
+    width: 100%;
+    height: 500px; /* Standard height for the hero section */
+    overflow: hidden;
+    position: relative;
+}
+
+.slider-container {
+    display: flex;
+    width: 300%; /* Three images */
+    height: 100%;
+    /* CSS Animation for image transition */
+    animation: slide 15s infinite ease-in-out;
+}
+
+.slide {
+    width: 33.333%; /* Each slide takes 1/3rd of the container width */
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-left: 10%;
+}
+
+/* Placeholder image URLs - Replace these with actual image links */
+.slide:nth-child(1) {
+    background-image: url('Gemini_Generated_Image_9k2wts9k2wts9k2w.png');
+}
+.slide:nth-child(2) {
+    background-image: url('Gemini_Generated_Image_jfqp1hjfqp1hjfqp.png');
+}
+.slide:nth-child(3) {
+    background-image: url('Gemini_Generated_Image_j1h69uj1h69uj1h6.png');
+}
+
+/* Text overlay on the slide */
+.slide-content {
+    color: white;
+    z-index: 10;
+    max-width: 500px;
+}
+
+/* Style for the new images added to the slide content to make them fit */
+.slide-content .first {
+    width: 70px; /* A decent size for a clear icon */
+    height: 70px;
+    object-fit: contain; /* Ensures the image is not distorted */
+    margin-bottom: 15px; /* Space between the image and the title */
+    border-radius: 50%; /* Make it look like a badge/icon */
+    background-color: rgba(255, 255, 255, 0.1); 
+    padding: 10px;
+}
+
+.slide-content h1 {
+    font-size: 48px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.slide-content h1 span {
+    color: var(--accent-green);
+    border-bottom: 5px solid var(--secondary-yellow);
+}
+
+.slide-content p {
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+/* Dark overlay for better text contrast */
+.slide::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* CSS Keyframes for Sliding Transition */
+@keyframes slide {
+    0%, 30% { transform: translateX(0); }
+    33%, 63% { transform: translateX(-33.333%); }
+    66%, 96% { transform: translateX(-66.666%); }
+    100% { transform: translateX(0); }
+}
+
+
+/* --- 3. Body Sections --- */
+
+.section-container {
+    max-width: 1280px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+/* About Section (Our Bank) */
+.about-section {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-content h2 {
+    font-size: 32px;
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+}
+
+.about-content p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+
+.about-content .btn-learn-more {
+    background-color: var(--secondary-yellow);
+    color: var(--text-dark);
+    padding: 12px 25px;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+/* Mission & Vision Cards */
+.mv-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.mv-card {
+    flex: 1;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.mv-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.mv-card h3 {
+    font-size: 24px;
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+}
+
+/* Products Section */
+.products-section {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 80px 0;
+}
+
+.products-inner-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 0 20px;
+}
+
+.products-text-content {
+    flex: 1;
+    max-width: 40%;
+}
+
+.products-text-content h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.products-text-content p {
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.products-list-container {
+    flex: 1;
+    display: flex;
+    position: relative;
+}
+
+.products-list-container::after {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: 0;
+    width: 100%;
+    height: 120%;
+    /* Placeholder for the image background */
+        background-size: cover;
+    opacity: 0.3;
+    z-index: 1;
+}
+
+.products-list {
+    list-style: none;
+    z-index: 10; /* Bring list above the pseudo-element background */
+}
+
+.products-list li {
+    font-size: 18px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    padding: 5px 0;
+    font-weight: 500;
+}
+
+.products-list li i {
+    margin-right: 15px;
+    color: var(--secondary-yellow);
+    font-size: 20px;
+}
+
+/* Testimonials Section */
+.testimonials-section {
+    text-align: center;
+    background-color: var(--light-grey);
+    padding: 60px 0;
+}
+
+.testimonials-section h2 {
+    font-size: 32px;
+    color: var(--text-dark);
+    margin-bottom: 40px;
+}
+
+.testimonial-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.testimonial-card {
+    min-width: 350px;
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: left;
+    position: relative;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.testimonial-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.testimonial-card .quote-icon {
+    font-size: 40px;
+    color: rgba(255, 255, 255, 0.2);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.testimonial-card .client-name {
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-top: 2px solid var(--secondary-yellow);
+    padding-top: 10px;
+}
+
+/* --- 4. Footer --- */
+footer {
+    background-color: var(--primary-blue); 
+    color: white;
+}
+
+.footer-main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-col h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: var(--secondary-yellow); 
+    font-weight: 600;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.footer-col ul li i {
+    margin-right: 10px;
+    margin-top: 3px;
+    color: var(--secondary-yellow);
+}
+
+.newsletter-input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: none;
+    height: 48px; 
+    border-radius: 4px;
+    color: var(--text-dark);
+}
+
+.subscribe-btn {
+    background-color: var(--secondary-yellow);
+    color: black;
+    border: none;
+    width: 100%;
+    padding: 15px 0;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.subscribe-btn:hover {
+    background-color: #e6b723;
+}
+
+/* Copyright Bar */
+.copyright {
+    background-color: #003366; 
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.social-icons i {
+    margin-left: 15px;
+    font-size: 18px;
+    color: white;
+    transition: color 0.3s ease;
+}
+
+.social-icons i:hover {
+    color: var(--secondary-yellow);
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 1024px) {
+    .nav-links {
+        display: none; /* Hide nav links on smaller screens for simplicity */
+    }
+    .navbar-container {
+        justify-content: space-around;
+    }
+    .about-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-image {
+        order: -1;
+    }
+    .mv-container {
+        flex-direction: column;
+    }
+    .products-inner-container {
+        flex-direction: column;
+    }
+    .products-text-content {
+        max-width: 100%;
+    }
+    .products-list-container::after {
+        display: none; 
+    }
+    .footer-main {
+        flex-direction: column;
+    }
+    .copyright {
+        flex-direction: column;
+        text-align: center;
+    }
+    .social-icons {
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .slide-content h1 {
+        font-size: 36px;
+    }
+    .slide-content {
+        padding-left: 5%;
+    }
+    .hero-slider {
+        height: 350px;
+    }
+}
